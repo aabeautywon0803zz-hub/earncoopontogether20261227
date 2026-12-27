@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手把手帶著你賺酷澎分潤｜AI智慧社群一起智慧賺分潤</title>
+  <meta name="description" content="手把手帶著你申請酷澎分潤！透過專屬連結註冊並輸入邀請碼 c8hcNd7Hj 再送 50 元酷澎幣，馬上加入「🚀酷澎分潤AI智慧社群🚀」一起智慧賺分潤！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ff6b00;
+      --primary-dark: #e05600;
+      --gold: #ffb800;
+      --gold-soft: #fff4d6;
+      --line-green: #06c755;
+      --line-green-dark: #05a847;
+      --ink: #1f2430;
+      --muted: #5a6275;
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --border: #f0e3cf;
+      --shadow: 0 14px 36px rgba(255, 107, 0, 0.12);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding-bottom: 84px; /* 預留手機版底部懸浮按鈕空間 */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero 區塊 */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff6e5 0%, #ffe8c2 45%, #fff9f0 100%);
+      padding: 56px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 184, 0, 0.28), transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #1c1e26;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      background: linear-gradient(transparent 68%, rgba(255, 184, 0, 0.45) 68%);
+      padding: 0 4px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-weight: 500;
+    }
+
+    .hero-sub strong {
+      color: var(--primary-dark);
+    }
+
+    /* 邀請碼一鍵複製卡片 */
+    .code-card {
+      background: #ffffff;
+      border: 2px dashed var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      max-width: 460px;
+      margin: 0 auto 26px;
+      box-shadow: 0 10px 28px rgba(255, 166, 0, 0.14);
+    }
+
+    .code-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff9ec;
+      border: 1px solid #f5dfb0;
+      border-radius: 12px;
+      padding: 10px 12px 10px 18px;
+    }
+
+    .code-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #1f2430;
+      user-select: all;
+    }
+
+    .btn-copy {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: #333a4d;
+      transform: translateY(-1px);
+    }
+
+    .btn-copy.copied {
+      background: var(--line-green);
+    }
+
+    /* 主要行動按鈕組 */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      border: none;
+      min-width: 240px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #ff8c1a 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.32);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 28px rgba(255, 107, 0, 0.4);
+    }
+
+    .btn-line {
+      background: linear-gradient(135deg, var(--line-green) 0%, #09d85e 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(6, 199, 85, 0.28);
+    }
+
+    .btn-line:hover {
+      box-shadow: 0 14px 28px rgba(6, 199, 85, 0.38);
+    }
+
+    /* 通用區塊 */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    /* 3 欄特色卡片 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* 步驟流程 */
+    .steps-wrap {
+      display: grid;
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .inline-code {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    /* AI 社群亮點區塊 */
+    .community-box {
+      background: linear-gradient(145deg, #1f2430 0%, #2b3246 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(31, 36, 48, 0.22);
+    }
+
+    .community-box h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: #ffd45c;
+    }
+
+    .community-box p {
+      color: #e2e6f0;
+      max-width: 620px;
+      margin: 0 auto 26px;
+      font-size: 1.02rem;
+    }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .perk {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* FAQ 區塊 */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "＋";
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 28px 20px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 底部懸浮按鈕列 */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 99;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .sticky-btn {
+      flex: 1;
+      max-width: 240px;
+      padding: 12px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .sticky-copy {
+      background: var(--ink);
+    }
+
+    .sticky-line {
+      background: var(--line-green);
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(31, 36, 48, 0.94);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 0 36px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .community-box {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 首屏 Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">✨ 零成本副業 × AI 智慧變現</div>
+      <h1><span class="highlight">手把手帶著你賺酷澎分潤</span></h1>
+      <p class="hero-sub">
+        從申請帳號、審核開通到 AI 推廣，<strong>手把手帶著你申請酷澎分潤</strong>。<br />
+        現在使用專屬邀請碼再送您 <strong>50 元酷澎幣</strong>，馬上加入社群一起智慧賺分潤！
+      </p>
+
+      <!-- 一鍵複製邀請碼卡片 -->
+      <div class="code-card">
+        <div class="code-label">🎁 使用邀請碼再送您 50 元酷澎幣</div>
+        <div class="code-row">
+          <span class="code-text" id="inviteCode">c8hcNd7Hj</span>
+          <button type="button" class="btn-copy" id="copyBtn" onclick="copyInviteCode()">一鍵複製</button>
+        </div>
+      </div>
+
+      <!-- 雙主按鈕 -->
+      <div class="cta-group">
+        <a href="https://link.tw.coupang.com/a/jqu9rAqls4" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          🚀 立即申請酷澎分潤
+        </a>
+        <a href="https://line.me/ti/g2/6OorHl_tKuLksqUIU2IU6nWFuRsP2Zr4MnKQcQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+          💬 加入 LINE AI智慧社群
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 為什麼選酷澎分潤 -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">為什麼大家都開始做「酷澎分潤」？</h2>
+      <p class="section-desc">不用自己進貨、不用包貨寄貨，把日常好物變成你的持續收入來源</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3>免囤貨、免寄貨</h3>
+          <p>零成本啟動！你只需要分享專屬連結，後續出貨與客服通通交給酷澎處理。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛒</div>
+          <h3>生活好物超好推</h3>
+          <p>衛生紙、零食、美妝、日用品回購率超高，朋友本來就要買，順手分享就能賺分潤。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>結合 AI 更省力</h3>
+          <p>進社群一起學怎麼用 AI 快速選品、寫文案、做短影音，大幅節省你的創作時間。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手把手申請流程 -->
+  <section style="background: #fff3df;">
+    <div class="container">
+      <h2 class="section-title">手把手帶著你申請酷澎分潤</h2>
+      <p class="section-desc">只要簡單 4 個步驟，馬上領 50 元酷澎幣並開啟分潤之路</p>
+      <div class="steps-wrap">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>複製你的專屬邀請碼</h3>
+            <p>先點擊上方「一鍵複製」，將邀請碼 <span class="inline-code">c8hcNd7Hj</span> 複製起來備用。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>點擊邀請連結前往申請</h3>
+            <p>按下「立即申請酷澎分潤」前往官方頁面，依指示完成註冊與資料填寫。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>輸入邀請碼領 50 元酷澎幣</h3>
+            <p>申請時填入邀請碼 <span class="inline-code">c8hcNd7Hj</span>，輕鬆把 <strong>50 元酷澎幣</strong> 帶回家！</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>加入「🚀酷澎分潤AI智慧社群🚀」</h3>
+            <p>點擊下方綠色按鈕直接入群，有問題隨時發問，跟大家一起智慧賺分潤！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 智慧社群號召區 -->
+  <section>
+    <div class="container">
+      <div class="community-box">
+        <h2>🤩趕快加入「🚀酷澎分潤AI智慧社群🚀」！<br />一起智慧賺分潤!!!!🤩</h2>
+        <p>不用自己一個人摸索！在社群裡我們一起交流最新玩法、AI 省力工具與推廣靈感，讓你走得更快更穩。</p>
+        <div class="perks">
+          <div class="perk">✅ 新手申請卡關即時互相支援</div>
+          <div class="perk">✅ AI 選品與爆款文案靈感交流</div>
+          <div class="perk">✅ 分潤推廣技巧與實戰心得分享</div>
+          <div class="perk">✅ 正向共學，一起打造多元收入</div>
+        </div>
+        <div class="cta-group">
+          <a href="https://line.me/ti/g2/6OorHl_tKuLksqUIU2IU6nWFuRsP2Zr4MnKQcQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+            👉 立即免費加入 LINE 社群
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 FAQ -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <h2 class="section-title">常見問題 FAQ</h2>
+      <p class="section-desc">申請前還有小疑問嗎？這裡一次幫你解答</p>
+      <div class="faq-list">
+        <details>
+          <summary>申請酷澎分潤需要費用嗎？</summary>
+          <p>完全不需要！申請加入酷澎分潤是免費的，透過專屬邀請碼 <span class="inline-code">c8hcNd7Hj</span> 註冊還能再領 50 元酷澎幣。</p>
+        </details>
+        <details>
+          <summary>我不是網紅、也沒有很多粉絲可以做嗎？</summary>
+          <p>可以的！只要從生活中的實用好物分享開始，搭配社群裡交流的 AI 工具與內容技巧，新手也能一步步累積自己的分潤收入。</p>
+        </details>
+        <details>
+          <summary>加入「🚀酷澎分潤AI智慧社群🚀」後可以幹嘛？</summary>
+          <p>你可以一起交流申請流程、取得推廣靈感，並學習如何善用 AI 提升效率，不用再自己埋頭試錯。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 🚀酷澎分潤AI智慧社群🚀｜手把手帶著你申請酷澎分潤</p>
+    </div>
+  </footer>
+
+  <!-- 手機版/底部懸浮快捷列 -->
+  <div class="sticky-bar">
+    <button type="button" class="sticky-btn sticky-copy" onclick="copyInviteCode()">📋 複製碼 c8hcNd7Hj</button>
+    <a href="https://line.me/ti/g2/6OorHl_tKuLksqUIU2IU6nWFuRsP2Zr4MnKQcQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer" class="sticky-btn sticky-line">💬 加入 LINE 社群</a>
+  </div>
+
+  <!-- 複製成功提示 -->
+  <div class="toast" id="toast">✅ 已複製邀請碼：c8hcNd7Hj</div>
+
+  <script>
+    function copyInviteCode() {
+      const code = "c8hcNd7Hj";
+      const copyBtn = document.getElementById("copyBtn");
+      const toast = document.getElementById("toast");
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(() => showSuccess());
+      } else {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = code;
+        tempInput.style.position = "fixed";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showSuccess();
+      }
+
+      function showSuccess() {
+        if (copyBtn) {
+          copyBtn.textContent = "已複製 ✓";
+          copyBtn.classList.add("copied");
+          setTimeout(() => {
+            copyBtn.textContent = "一鍵複製";
+            copyBtn.classList.remove("copied");
+          }, 2200);
+        }
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+    }
+  </script>
+</body>
+</html>
